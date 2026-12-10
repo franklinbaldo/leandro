@@ -9,3 +9,5 @@ import LeanDRO.Audit.Consumption
 import LeanDRO.Law.BR.Sources
 import LeanDRO.Law.BR.Constitution.Art60
 import LeanDRO.Law.BR.LINDB.Art2
+import LeanDRO.Interop.BrLaw
+import LeanDRO.Law.BR.Tema809

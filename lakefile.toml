@@ -2,8 +2,13 @@ name = "LeanDRO"
 version = "0.1.0"
 defaultTargets = ["LeanDRO", "LeanDROTest"]
 
-# Sem dependências externas: núcleo do Lean apenas. Mathlib entra só quando
-# um módulo concreto precisar, por decisão registrada.
+# BrLaw fornece dados e modelos de leitura; o núcleo de auditoria não depende dele.
+# A revisão é fixa. Mudanças exigem conferir licença, snapshot e testes.
+[[require]]
+name = "lean-brazilian-civil-code"
+git = "https://github.com/renoirvieir4/lean-brazilian-civil-code.git"
+rev = "ce16e739e439e5550ac527cfebf26cc8c0b99098"
+
 
 [[lean_lib]]
 name = "LeanDRO"

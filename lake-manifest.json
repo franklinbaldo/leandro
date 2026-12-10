@@ -1,6 +1,16 @@
 {"version": "1.2.0",
  "packagesDir": ".lake/packages",
- "packages": [],
+ "packages":
+ [{"url": "https://github.com/renoirvieir4/lean-brazilian-civil-code.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "ce16e739e439e5550ac527cfebf26cc8c0b99098",
+   "name": "«lean-brazilian-civil-code»",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "ce16e739e439e5550ac527cfebf26cc8c0b99098",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
  "name": "LeanDRO",
  "lakeDir": ".lake",
  "fixedToolchain": false}
