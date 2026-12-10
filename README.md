@@ -21,12 +21,14 @@ O que o LeanDRO **não** é: crawler, banco de legislação, sistema processual,
 
 ## Estado
 
-Bootstrap. Dois vertical slices, pequenos de propósito: eles existem para exercitar a cadeia fonte → dispositivo → vigência → proposição → premissas → teorema → auditoria, não para "formalizar muito direito". Tudo está marcado `experimental`.
+Bootstrap. Os dois recortes jurídicos iniciais são pequenos de propósito: eles existem para exercitar a cadeia fonte → dispositivo → vigência → proposição → premissas → teorema → auditoria, não para "formalizar muito direito". Tudo está marcado `experimental`.
 
 - [`Law/BR/Constitution/Art60.lean`](LeanDRO/Law/BR/Constitution/Art60.lean): quórum de aprovação de emenda (CF/88, art. 60, § 2º).
 - [`Law/BR/LINDB/Art2.lean`](LeanDRO/Law/BR/LINDB/Art2.lean): vedação da repristinação tácita (LINDB, art. 2º, § 3º). A LINDB é a norma sobre vigência e revogação das normas, e por isso é a base jurídica da camada `Temporal`. O slice afirma só o núcleo textual (`Textual.par3_core`). A leitura de que a "disposição em contrário" restaura a lei revogada vive numa teoria nomeada (`RepristinationTheory`), que os teoremas recebem como hipótese; nenhum `axiom` a afirma (ADR-0006).
 
-A base textual dos slices é uma **fixture** transcrita do portal do Planalto, declarada como tal no tipo (`Origin.fixture`): o Leizilla ainda não cobre a legislação federal.
+A ponte experimental [BrLaw e Tema 809](docs/integracoes/brlaw.md) lê um snapshot fixado do Código Civil, separando o estado impresso do alcance do precedente.
+
+A base textual dos dois slices iniciais é uma **fixture** transcrita do portal do Planalto, declarada como tal no tipo (`Origin.fixture`): o Leizilla ainda não cobre a legislação federal.
 
 ## Primeiro achado: a formalização dizia mais do que a fonte
 
@@ -52,7 +54,7 @@ O teorema diz: **se** o § 2º diz o que `par2_sufficiency` afirma, **se** "voto
 
 ## Uso
 
-Requer [elan](https://github.com/leanprover/elan). A toolchain está fixada em `lean-toolchain` (Lean 4.34.0); não há dependências externas.
+Requer [elan](https://github.com/leanprover/elan). A toolchain está fixada em `lean-toolchain` (Lean 4.34.0); o núcleo não depende de Mathlib; o Lake busca a revisão fixada do BrLaw para a ponte do Código Civil.
 
 ```bash
 lake build                 # biblioteca + testes de auditoria
